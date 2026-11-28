@@ -1,4 +1,53 @@
-<!DOCTYPE html>
+2;
+ctx.save();
+ctx.translate(offsetX, offsetY);
+// Отрисовка блоков
+for (let r = 0; r < ROWS; r++) {
+for (let c = 0; c < COLS; c++) {
+const b = world[r][c];
+if (b === 0) continue;
+const x = c * TILE;
+const y = r * TILE;
+if (b === 1) { // Трава
+ctx.fillStyle = '#795548';
+ctx.fillRect(x, y, TILE, TILE);
+ctx.fillStyle = '#4CAF50';
+ctx.fillRect(x, y, TILE, TILE * 0.3);
+} else if (b === 2) { // Земля
+ctx.fillStyle = '#795548';
+ctx.fillRect(x, y, TILE, TILE);
+} else if (b === 3) { // Камень
+ctx.fillStyle = '#757575';
+ctx.fillRect(x, y, TILE, TILE);
+} else if (b === 4) { // Лава
+ctx.fillStyle = '#ff3d00';
+ctx.fillRect(x, y + TILE * 0.2, TILE, TILE * 0.8);
+}
+ctx.strokeStyle = 'rgba(0,0,0,0.15)';
+ctx.strokeRect(x, y, TILE, TILE);
+}
+}
+// Отрисовка игрока (мигает при получении урона)
+if (player.invuln % 6 < 3) {
+ctx.fillStyle = '#ffdbac'; // Голова
+ctx.fillRect(player.x, player.y, player.w, player.h * 0.4);
+ctx.fillStyle = '#2196F3'; // Тело
+ctx.fillRect(player.x, player.y + player.h * 0.4, player.w, player.h * 0.6);
+// Глаза
+ctx.fillStyle = '#000';
+ctx.fillRect(player.x + player.w * 0.25, player.y + player.h * 0.15, 3, 3);
+ctx.fillRect(player.x + player.w * 0.65, player.y + player.h * 0.15, 3, 3);
+}
+ctx.restore();
+}
+function loop() {
+update();
+draw();
+requestAnimationFrame(loop);
+}
+resize();
+generateWorld();
+loop();<!DOCTYPE html>
 <html lang="ru">
 <head>
 <meta charset="UTF-8">
